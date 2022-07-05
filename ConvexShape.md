@@ -1,6 +1,8 @@
 A convex shape is described by a set of points which forms the outer edges of the shape.
 The shape must be convex in order for the [GJK](https://github.com/BetterDorf/2DPhysicsEngine/wiki/gjk) algorithm used in this engine to work.
 
+To ensure that, Convex shapes automatically call [ConvertToConvex](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape#converttoconvex) and and [RepositionCenter](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape#repositioncenter) when they are created and when they are modified.
+
 # Properties
 ## Points
 > std::vector<Vector2D>
@@ -23,14 +25,16 @@ Can be accessed through GetBoundingCircleRad;
 
 # Methods
 ## Constructors
-> explicit CircleShape(const double radius) : radius_(radius) { boundingCircleRadius_ = radius_; }
+> explicit ConvexShape(std::vector<Vector2D>);
 
-> CircleShape() : CircleShape(0.5) {}
+You must supply a set of points of at least 3 points to describe a full shape.
 
-By default, a circle has a radius of 0.5 which gives it a diameter of 1.0.
+If some points make the shape concave they will be ignored out using [ConvertToConvex](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape#converttoconvex).
+
+The shape will then be recentered using [RepositionCenter](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape#repositioncenter).
 
 ## GetShapeType
-> [[nodiscard]] ShapeType GetShapeType() const override { return ShapeType::Circle; }
+> [[nodiscard]] ShapeType GetShapeType() const override { return ShapeType::Convex; }
 
 Returns the type of shape that this is. Used for polymorphism.
 
