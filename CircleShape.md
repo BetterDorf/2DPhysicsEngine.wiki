@@ -4,23 +4,34 @@ Describes a circle entirely defined by its radius.
 ## Radius
 > double
 
+The radius of the circle...
 
+It can be accessed and modified and accessed through GetRadius and SetRadius, respectively.
 
 ## BoundingCircleRadius
 > double
 
 Describes a circle that encapsulate the shape so that [collisions](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision) will not be calculated if two bounding circle don't intersect
 
+In this case, boundingCircleRadius is always equal to [radius](https://github.com/BetterDorf/2DPhysicsEngine/wiki/CircleShape#radius).
+
 Can be accessed through GetBoundingCircleRad;
 
 # Methods
+## Constructors
+> explicit CircleShape(const double radius) : radius_(radius) { boundingCircleRadius_ = radius_; }
+
+> CircleShape() : CircleShape(0.5) {}
+
+By default, a circle has a radius of 0.5 which gives it a diameter of 1.0.
+
 ## GetShapeType
-> [[nodiscard]] virtual ShapeType GetShapeType() const = 0;
+> [[nodiscard]] ShapeType GetShapeType() const override { return ShapeType::Circle; }
 
-Returns the type of shape that this is. Useful for polymorphism.
+Returns the type of shape that this is. Used for polymorphism.
 
-# Children
-There are only types of shape in this physic engine :
+## GetFurthestPoint
+> [[nodiscard]] Vector2D GetFurthestPoint(Vector2D dir) const override;
 
-* [CircleShape](https://github.com/BetterDorf/2DPhysicsEngine/wiki/CircleShape)
-* [ConvexShape](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape)
+In the case of a circle, the furthest point is always the point directly pointed by the direction vector.
+This returns `return dir.Normalize() * radius_;`.
