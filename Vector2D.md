@@ -3,6 +3,8 @@ A vector is made up of two values that constitute a displacement in space (Eucli
 
 Since the physical engine is in 2D, the vectors are also 2D, that is to say they have two coordinates, x and y for the x-axis and the y-axis.
 
+Vectors can be added and substracted by other vectors ; multiplied and divided by scalars ; compared to other vectors using https://github.com/BetterDorf/2DPhysicsEngine/wiki/MathsUtils#approximatelyequal).
+
 ## Points and Vectors
 In this engine, there are no points. All points are vectors that are considered to be applied at the origin (0.0; 0.0).
 
@@ -112,4 +114,9 @@ Can only give back positive values.
 ## IsPerpendicular
 > [[nodiscard]] bool IsPerpendicular(Vector2D other) const;
 
-Returns true if the dot product of the two vectors is close to zero.
+Returns true if the dot product of the two vectors is [ApproximatelyEqual](https://github.com/BetterDorf/2DPhysicsEngine/wiki/MathsUtils#approximatelyequal) to zero.
+
+## ToString
+> [[nodiscard]] std::string ToString() const;
+
+Convert the X and Y values into a single string
