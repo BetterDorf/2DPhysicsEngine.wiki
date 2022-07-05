@@ -111,6 +111,16 @@ For correct results, time should be the same as the time provided to [Update](ht
 Use this if you want to have constant acceleration on an object bypassing the mass of the rigibody.
 If you instead want the velocity change to be scaled by mass, use [AddForceContinuous](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody#addforcecontinuous)..
 
+## LocalToWorldPos
+> [[nodiscard]] Vector2D LocalToWorldPos(Vector2D) const;
+
+Convert a point in local coordinates (a point that assumes this rigibody's center to be (0.0; 0.0)) to a point in world coordinates (a point expressed by its vector from the origin).
+
+## WorldToLocalPos
+> [[nodiscard]] Vector2D WorldToLocalPos(Vector2D) const;
+
+Convert a point in world coordinates (a point expressed by its vector from the origin)to a point in local coordinates (a point that assumes this rigibody's center to be (0.0; 0.0)).
+
 ## Getters/Setters
 All getters and setters are covered in their respective field entry but for convenience, here is the complete list :
 ### Getters
