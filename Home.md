@@ -1,6 +1,11 @@
 # 2D Physics Engine
-## What it does
-Simulate a 2D world of physical shapes with collisions and handles their positions, velocities etc...
+## Features
+
+* [Vectors](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D) and vector arithmetics.
+* [Rigibodies](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) that can have variable [mass](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody#mass) and be [static](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody#isstatic).
+* [collision](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision) detection and resolution using the [GJK](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#gjk) algorithm as well as [EPA](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#gjkgeneratecollisionnormal) between [convex shapes](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape).
+* Space partitioning via a [Quad Tree](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode).
+
 ## What it doesn't do
 The physic engine in itself doesn't draw any of the [rigibodies](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) to the screen. This detail is left to the [Implementation](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Implementation).
 
