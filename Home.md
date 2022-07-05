@@ -1,6 +1,11 @@
-# Physics Engine
+# 2D Physics Engine
 ## What it does
 Simulate a 2D world of physical shapes with collisions and handles their positions, velocities etc...
 ## What it doesn't do
-The physic engine in itself doesn't draw any of the rigibodies to the screen. This detail is left to the Implementation.
+The physic engine in itself doesn't draw any of the [rigibodies](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) to the screen. This detail is left to the [Implementation](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Implementation).
 ## How to use
+Interacting through the physic engine is mainly done by creating and adding forces to [rigibodies](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) and defining [physicsShapes](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape) for them.
+
+After having defined [rigibodies](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody), you should call the Tick method on [PhysicalWorld](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicalWorld) to make the simulation advance by a frame.
+
+You can later add forces to the rigibodies, delete them or redefine some of their properties.
