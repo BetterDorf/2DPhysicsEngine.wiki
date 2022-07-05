@@ -1,5 +1,5 @@
 RegionNode is the class the handles all space partitioning. Each node corresponds to a node in a tree where a node has either four children or no children.
-If a node has no children it is called a leaf. Leafs hold references to all [rigibodies](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) whose [bounding circle](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#boundingcircleradius) intersects with them.
+If a node has no children it is called a leaf. Leafs hold [references](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#bodiesinregion_) to all [rigibodies](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) whose [bounding circle](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#boundingcircleradius) intersects with them.
 
 All RegionNodes are spatially defined by the [splitting point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#splitpoint_) of their parent.
 
@@ -9,10 +9,14 @@ All RegionNodes are spatially defined by the [splitting point](https://github.co
 
 Wether this region has a [splitting point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#splitpoint_) and [children](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#children_).
 
+Can be accessed through HasSplit().
+
 ## splitPoint_
 > [Vector2D](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D) splitPoint_;
 
 The point at each the region was split into subregions. This is also the quadruple point where all the [child regions](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#children_) meet.
+
+Can be accessed through SplitPoint().
 
 ## children_
 > std::vector<std::unique_ptr<RegionNode>> children_;
@@ -22,4 +26,32 @@ The four children of this node. The first children is the one in the top right w
 ## bodiesInRegion_
 > std::unique_ptr<std::unordered_set<[Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)*>> bodiesInRegion_;
 
+references to all of the [rigibodies](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) whose [bounding circle](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#boundingcircleradius) intersects with this region.
+
 # Methods
+## Constructors
+> explicit RegionNode(std::unique_ptr<std::unordered_set<[Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)*>> inRegion);
+
+Takes all the rigibodies that lay in the region as argument.
+Immediately call [TrySplit](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#trysplit) to check if the region should be split into subregions.
+
+## GetBodiesInRegionInRadius
+> [[nodiscard]] std::unordered_set<std::unordered_set<[Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)*>*> GetBodiesInRegionsInRadius(const [Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)*);
+
+First find all regions inside this one that are intersecting with the rigibody by recursively calling this method on them.
+Then, return all the rigibodies in those regions.
+
+## FindSubregionForBody
+> [[nodiscard]] int FindSubregionForBody(const [Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)* body) const;
+
+Return the position of the [child](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#children_) node in which the rigibody is.
+
+## TrySplit
+> void TrySplit();
+
+Check if the number of rigibodies in the region exceeds the [maximum number of rigibody in a region](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion) and call [Split](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#split) if so.
+
+## Split
+> void Split();
+
+Find the average of all rigibodies in the region and use that as the splitting point
