@@ -1,1 +1,1 @@
-**Note that this is not part of the physics engine but merely an exemple of how to use it**
+**Note that this is not part of the physics engine but merely an example of how to use it**
