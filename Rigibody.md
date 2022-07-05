@@ -105,9 +105,9 @@ Add to the velocity the acceleration vector scaled by the time.
 Use this if you want to have constant acceleration on an object bypassing the mass of the rigibody.
 If you instead want the velocity change to be scaled by mass, use AddForceContinuous.
 
-##Getters/Setters
+## Getters/Setters
 All getters and setters are covered in their respective field entry but for convenience, here is the complete list :
-###Getters
+### Getters
 >[[nodiscard]] long GetId() const { return id_; }
 
 >[[nodiscard]] Vector2D GetPos() const { return position_; }
@@ -122,7 +122,7 @@ All getters and setters are covered in their respective field entry but for conv
 
 >[[nodiscard]] bool UseGravity() const { return useGravity_; }
 
-###Setters
+### Setters
 >void SetPos(const Vector2D newPos) { position_ = newPos; }
 
 >void SetVelocity(const Vector2D newVelocity) { velocity_ = newVelocity; }
