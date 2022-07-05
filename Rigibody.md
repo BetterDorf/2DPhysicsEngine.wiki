@@ -28,6 +28,8 @@ It can be accessed and modified through GetPos and SetPos, respectively.
 
 Represents how fast a rigibody is moving. Each frame, the rigibody will move in the direction of the velocity vector by the factor time provided in its Update method. Assuming a precise delta time, It will have moved by the full distance of the velocity vector in 1 second.
 
+There is no friction nor air resistance in this physic engine. As such, a rigibody with a given velocity will keep that velocity unless it is modified by a collision / force / acceleration (such as gravity).
+
 It can be accessed and modified through GetVelocity and SetVelocity, respectively.
 ## Mass
 > double
@@ -72,3 +74,59 @@ They are :
 >Rigibody(std::unique_ptr<PhysicShape>, Vector2D pos, Vector2D vel, double mass, bool isStatic);
 
 >Rigibody(std::unique_ptr<PhysicShape>, Vector2D pos, Vector2D vel, double mass, bool isStatic, bool useGravity);
+
+## Update
+> void Update(double time);
+
+Move the Rigibody in the direction of its velocity by a factor of the time given (ideally, this should be the time in seconds since the last physic frame).
+## AddForceImpulse
+> void AddForceImpulse(Vector2D force);
+
+Add a force that is transformed into velocity and that scales invertly with mass.
+
+This method should be used when a force affects a rigibody only during a single frame.
+## AddForceContinuous
+> void AddForceContinuous(Vector2D force, double time);
+
+Add a force that is transformed into velocity that scales with time and invertly with mass.
+
+This method should be used for forces that are constantly applied throughout multiple frames such as a motor or constant push.
+## AddAcceleration
+> void AddAcceleration(Vector2D acceleration);
+
+Used as shorthand for adding to a velocity.
+
+If you instead want to apply an acceleration over time, use AddAccelerationContinuous.
+## AddAccelerationContinuous
+> void AddAccelerationContinuous(Vector2D acceleration, double time);
+
+Add to the velocity the acceleration vector scaled by the time.
+
+Use this if you want to have constant acceleration on an object bypassing the mass of the rigibody.
+If you instead want the velocity change to be scaled by mass, use AddForceContinuous.
+
+##Getters/Setters
+All getters and setters are covered in their respective field entry but for convenience, here is the complete list :
+###Getters
+>[[nodiscard]] long GetId() const { return id_; }
+
+>[[nodiscard]] Vector2D GetPos() const { return position_; }
+
+>[[nodiscard]] Vector2D GetVelocity() const { return velocity_; }
+
+>[[nodiscard]] double GetMass() const;
+
+>[[nodiscard]] PhysicShape* GetCollider() const { return colliderPtr_.get(); }
+
+>[[nodiscard]] bool IsStatic() const { return isStatic_; }
+
+>[[nodiscard]] bool UseGravity() const { return useGravity_; }
+
+###Setters
+>void SetPos(const Vector2D newPos) { position_ = newPos; }
+
+>void SetVelocity(const Vector2D newVelocity) { velocity_ = newVelocity; }
+
+>void SetMass(const double newMass) { mass_ = newMass; }
+
+>void SetCollider(std::unique_ptr<PhysicShape> newCol) { colliderPtr_.reset(); colliderPtr_ = std::move(newCol); }
