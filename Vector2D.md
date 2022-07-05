@@ -61,7 +61,55 @@ Shorthand for setting both X and Y.
 ## SqrtMagnitude
 > [[nodiscard]] double SqrtMagnitude() const;
 
-The square root of the [Magnitude](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D/#magnitude)
+The square root of the [Magnitude](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D#magnitude).
+
+This is faster to compute than the magnitude and still guarantees that longer vectors return longer sqrtMagnitude.
+
+Use this if the exact distance doesn't matter but perfomance does.
 
 ## Magnitude
-a
+> [[nodiscard]] double Magnitude() const;
+
+Returns the length of the vector.
+
+This is slower to compute than [SqrtMagnitude](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D#sqrtmagnitude), use it only if you have a use for the exact length of the vector.
+
+## Normalize
+> [[nodiscard]] Vector2D Normalize() const;
+
+Returns the unitary vector. Wich points in the same direction as the vector it is called on but with a length of 1.
+
+In the case that vector is (0.0; 0.0), returns (0.0; 0.0)
+
+## GetPerpendicularVector
+> [[nodiscard]] Vector2D GetPerpendicularVector(bool clockwise = true) const;
+
+Get a vector that is perpendicular to this one by flipping its components and adding a minus in front of one of them.
+
+Defaults to giving the perpendicular vector to the right.
+
+## AngleRadWith
+> [[nodiscard]] double AngleRadWith(Vector2D other) const;
+
+Gives the smallest angle in radians with another vector.
+
+## AngleDegWith
+> [[nodiscard]] double AngleDegWith(Vector2D other) const;
+
+Gives the smallest angle in degrees between this and another vector
+
+## AngleClockwiseWith
+> [[nodiscard]] double AngleClockwiseWith(Vector2D other) const;
+
+Gives the angle between this and another vector expressing its value between 0 and 360 degrees.
+
+## AngleRadWithOAxis
+> [[nodiscard]] double AngleRadWithOAxis() const;
+
+Give the angle in radians of this vector with the X axis.
+Can only give back positive values.
+
+## IsPerpendicular
+> [[nodiscard]] bool IsPerpendicular(Vector2D other) const;
+
+Returns true if the dot product of the two vectors is close to zero.
