@@ -29,7 +29,7 @@ The normal of the collision, used to know in which direction to [solve the overl
 ### CheckCollision
 >[ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata) CheckCollision([Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)* rb1, [Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)* rb2);
 
-First check if the rigibodies' [bounding circles](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#boundingcircleradius) intersect then call the relevant check, either  
+First check if the rigibodies' [bounding circles](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#boundingcircleradius) intersect then call the relevant check, either [CheckCollisionCircle](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#checkcollisioncircle) or [CheckCollisionGJK](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#checkcollisiongjk).
 
 ### CheckCollisionCircle
 > void CheckCollisionCircle([ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata)&);
@@ -39,6 +39,10 @@ Set the collision data's [HasCollided](https://github.com/BetterDorf/2DPhysicsEn
 Also add the collision normal which is simply the direction of a center to the next multiplied by a factor of how much they are intersecting.
 
 ## GJK
+
+The Gilbert-Johnson-Keerthi algorithm detects if two shapes intersects based on the fact that if their Minkowski difference contains the origin, they must intersect.
+
+Explaining this algorithm is outside the scope of this documentation. However, know that it was implemented following this video : https://www.youtube.com/watch?v=ajv46BSqcK4
 
 ### CheckCollisionGJK
 > void CheckCollisionGJK(ColData&);
