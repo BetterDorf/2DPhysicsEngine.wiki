@@ -24,6 +24,11 @@ Can be accessed through GetBoundingCircleRad;
 
 Returns the type of shape that this is. Useful for polymorphism.
 
+## GetFurthesPoint
+> [[nodiscard]] virtual Vector2D GetFurthestPoint(Vector2D dir) const = 0;
+
+Find the point with the greatest dot product with the given vector and return it.
+
 # Children
 There are only types of shape in this physic engine :
 
