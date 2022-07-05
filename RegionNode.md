@@ -49,9 +49,9 @@ Return the position of the [child](https://github.com/BetterDorf/2DPhysicsEngine
 ## TrySplit
 > void TrySplit();
 
-Check if the number of rigibodies in the region exceeds the [maximum number of rigibody in a region](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion) and call [Split](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#split) if so.
+Check if the number of rigibodies in the region exceeds the [maximum number of rigibody in a region](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion) and call [Split](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#split) if so and set [hasSplit_](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#hassplit_) to true.
 
 ## Split
 > void Split();
 
-Find the average of all rigibodies in the region and use that as the [splitting point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion)
+Find the average of all rigibodies in the region and use that as the [splitting point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion). Then split the rigibodies
