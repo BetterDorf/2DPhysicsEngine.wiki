@@ -54,4 +54,6 @@ Check if the number of rigibodies in the region exceeds the [maximum number of r
 ## Split
 > void Split();
 
-Find the average of all rigibodies in the region and use that as the [splitting point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion). Then split the rigibodies
+Find the average of all rigibodies in the region and use that as the [splitting point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion). Then split the rigibodies among the four new [children](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#children_) regions with [FindSubregionForBody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#findsubregionforbody).
+
+As this method [constructs](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#constructors) four new RegionNodes, they will also call Split() if the number of bodies that are within them exceeds the [maximum number of rigibody in a region](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion).
