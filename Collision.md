@@ -29,6 +29,8 @@ The normal of the collision, used to know in which direction to [solve the overl
 ### CheckCollision
 >[ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata) CheckCollision([Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)* rb1, [Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)* rb2);
 
+First check if the rigibodies' [bounding circles](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#boundingcircleradius) intersect then call the relevant check, either  
+
 ### CheckCollisionCircle
 > void CheckCollisionCircle([ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata)&);
 
