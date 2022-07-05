@@ -42,7 +42,7 @@ Creates an Entity with a [Rigibody](https://github.com/BetterDorf/2DPhysicsEngin
 ## UpdateGraphicsPosition
 void UpdateGraphicsPosition([Vector2D] https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D cameraPos);
 
-Convert [our rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Entity#rbprt_)'s position into an sfml position.
+Convert [our rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Entity#rbprt_)'s position into an sfml position using [WorldToScreenPos](https://github.com/BetterDorf/2DPhysicsEngine/wiki/SFMLUtils#worldtoscreenpos).
 
 ## Draw
 > void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
