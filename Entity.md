@@ -10,6 +10,8 @@ Entity represents any object that we want to physically exist within our simulat
 
 Unique identifier to easily delete Entities from a [World](https://github.com/BetterDorf/2DPhysicsEngine/wiki/World).
 
+Can be accessed through GetId();
+
 ## rbPrt_
 > std::unique_ptr<[Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)> rbPtr_;
 
@@ -40,7 +42,7 @@ Creates an Entity with a [Rigibody](https://github.com/BetterDorf/2DPhysicsEngin
 ## UpdateGraphicsPosition
 void UpdateGraphicsPosition([Vector2D] https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D cameraPos);
 
-Convert our 
+Convert [our rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Entity#rbprt_)'s position into an sfml position.
 
 ## Draw
 > void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
