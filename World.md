@@ -47,3 +47,15 @@ As Entities are stored by owning pointers, this will delete the entity.
 
 Take the elapsed time between this call of update and the last one as parameter.
 Update the graphics by clearing the screen and re-drawing all entities.
+
+## UpdatePhysics
+> static void UpdatePhysics(double);
+
+Take the elapsed time between this call UpdatePhysics and the last one as parameter.
+Calls [Tick](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicalWorld#tick) on [PhysicalWorld](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicalWorld).
+
+## Start
+> void Start();
+
+The entry point of the simulation.
+While the window is open, repeatedly call [Update](https://github.com/BetterDorf/2DPhysicsEngine/wiki/World#update) and [UpdatePhysics](https://github.com/BetterDorf/2DPhysicsEngine/wiki/World#updatephysics) with the relevant parameters and a few securities to prevent timesteps from being too large or small.
