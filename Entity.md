@@ -40,7 +40,9 @@ Creates an Entity with a [Rigibody](https://github.com/BetterDorf/2DPhysicsEngin
 ## UpdateGraphicsPosition
 void UpdateGraphicsPosition([Vector2D] https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D cameraPos);
 
+Convert our 
+
 ## Draw
 > void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 
-Redefines the basic draw function of sf::Drawable so that we can re-specify where to draw our visual.
+Redefines the basic draw function of sf::Drawable so that we can re-specify where to draw our [visual](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Entity#visualptr_).
