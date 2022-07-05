@@ -12,6 +12,8 @@ Rigibodies are defined by their
 
 the collider is the representation of the physical space the rigibody occupies. There are 7 different constructors for a Rigibody but they all need at least a unique pointer towards a [PhysicsShape](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape) that will act as their collider.
 
+Do note that in this physic engine, rigibodies are not able to rotate and all forces are applied to their center.
+
 # Properties
 ## ID
 >unsigned long
