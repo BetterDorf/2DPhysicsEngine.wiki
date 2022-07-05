@@ -1,3 +1,40 @@
-# GJK
-## CheckCollisionGJK
+In the namespace Collision are a collection of methods and struct that are used internally to check and resolve collisions.
+
+If you are using this physic engine you do not need to interact directly with those methods, hence they are hidden behind a namespace.
+
+# Collision Detection
+The detection of collision is in reality asking the question of whether or not two [shapes](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape)
+
+The detection of collisions happen through two main techniques.
+Firstly, a check if the [bounding circle](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#boundingcircleradius) intersect.
+Then, if the [shapes](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape) aren't both of [type](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#shapetype) [circle](https://github.com/BetterDorf/2DPhysicsEngine/wiki/CircleShape), we use the [GJK](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#gjk) algorithm to determine if the two shapes are truly intersecting.
+
+### ColData
+> struct ColData
+
+Contains all the necessary information about a given collision
+
+#### [Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) a
+The first rigibody in the collision
+
+#### [Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) b
+The second rigibody in the collision
+
+#### bool HasCollided
+If the collision happened
+
+#### [Vector2D](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D) Normal
+The normal of the collision, used to know in which direction to [solve the overlaps](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#solveoverlap)
+
+### CheckCollisionCircle
+
+## GJK
+
+### CheckCollisionGJK
 > void CheckCollisionGJK(ColData&);
+
+# Collision Resolution
+
+### SolveOverlap
+
+### SolveVelocities
