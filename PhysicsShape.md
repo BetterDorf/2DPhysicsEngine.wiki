@@ -20,7 +20,7 @@ Can be accessed through GetBoundingCircleRad;
 
 # Methods
 ## GetShapeType
-> [[nodiscard]] virtual ShapeType GetShapeType() const = 0;
+> [[nodiscard]] virtual [ShapeType](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#shapetype) GetShapeType() const = 0;
 
 Returns the type of shape that this is. Useful for polymorphism.
 
