@@ -4,6 +4,8 @@ Describes a set of points or region in space.
 
 # Properties
 ## BoundingCircleRadius
+> double
+
 Describes a circle that encapsulate the shape so that [collisions](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision) will not be calculated if two bounding circle don't intersect
 
 Can be accessed through GetBoundingCircleRad;
