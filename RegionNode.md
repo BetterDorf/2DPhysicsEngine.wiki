@@ -54,4 +54,4 @@ Check if the number of rigibodies in the region exceeds the [maximum number of r
 ## Split
 > void Split();
 
-Find the average of all rigibodies in the region and use that as the splitting point
+Find the average of all rigibodies in the region and use that as the [splitting point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion)
