@@ -27,6 +27,9 @@ If the collision happened
 The normal of the collision, used to know in which direction to [solve the overlaps](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#solveoverlap)
 
 ### CheckCollisionCircle
+> void CheckCollisionCircle([ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata)&);
+
+Set the collision data's [HasCollided](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#bool-hascollided) field to true if the combined radii of the [circles](https://github.com/BetterDorf/2DPhysicsEngine/wiki/CircleShape) is greater than the distance between their [center](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody#position)
 
 ## GJK
 
