@@ -1,0 +1,1 @@
+Simplest shape that exists in 2D.
