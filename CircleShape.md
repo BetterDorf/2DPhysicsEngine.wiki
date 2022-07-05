@@ -26,7 +26,7 @@ Can be accessed through GetBoundingCircleRad;
 By default, a circle has a radius of 0.5 which gives it a diameter of 1.0.
 
 ## GetShapeType
-> [[nodiscard]] ShapeType GetShapeType() const override { return ShapeType::Circle; }
+> [[nodiscard]] [ShapeType](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#shapetype) GetShapeType() const override { return ShapeType::Circle; }
 
 Returns the type of shape that this is. Used for polymorphism.
 
