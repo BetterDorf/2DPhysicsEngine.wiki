@@ -49,19 +49,50 @@ The technique only works on [convex shapes](https://github.com/BetterDorf/2DPhys
 ### CheckCollisionGJK
 > void CheckCollisionGJK([ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata)&);
 
-Construct an initial simplex (simplest shape in a given number of directions, in 2D a triangle) using  that is part of the Minkowski difference of the two shapes in the collision data.
+Construct an initial simplex (simplest shape in a given number of directions. In 2D, a triangle) using [GJKSupportFunction](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#gjksupportfunction) that is part of the Minkowski difference of the two shapes in the collision data.
+
+Then, repeatedly call [GJKHandleSimplex](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#gjkhandlesimplex) which will remove a point from our simplex and add a new point (that corresponds to one of the point of the Minkowski difference) to it. This process is repeated until we either run out of points or find a simplex that contains the origin, in which case the shapes intersect.
+
+If the shape intersects, we then call [GJKGenerateCollisionNormal](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#gjkgeneratecollisionnormal) to create the normals of the collision.
 
 ### GJKSupportFunction
 > [Vector2D](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D) GJKSupportFunction(const [Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)* rb1, const [Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)* rb2, [Vector2D](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D) dir);
 
+Returns the difference (substraction) between the [furthest point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#getfurthespoint) in the given direction and the [furthest point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#getfurthespoint) in the opposite direction on the second shape.
+
 ### GJKHandleSimplex
 > bool GJKHandleSimplex(std::vector<[Vector2D](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D)>& simplex, [Vector2D](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D)& dir);
+
+Check if the supplied simplex contains the origin and return true if it does.
+
+Remove the worst point from it if it doesn't.
 
 ### GJKGenerateCollisionNormal
 > void GJKGenerateCollisionNormal(std::vector<[Vector2D](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D)>, [ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata)&);
 
+This method is an implementation of the EPA algorithm as it is presented here : https://blog.winter.dev/2020/epa-algorithm/
+
+Repeatedly "unfold" the final simplex that contained the origin until we find points that correspond to our initial shapes. We then calculate the normal from them to the origin which is the normal of our collision.
+
 # Collision Resolution
 
+When a collision is detected, we then need to respond to it.
+
+We must first move the rigibodies out of each other and then solve their post-collision velocities.
+To do this, we use the two methods below : 
+
 ### SolveOverlap
+> void SolveOverlap(const [ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata)&);
+
+Move away the two intersecting rigibodies so that they no longer intersect using the collision normal for the direction of "push".
+
+Rigibodies are moved in accordance to their masses i.e. a rigibody twice the mass of the other its colliding will be moved by a third of the total distance (as its mass is 2/3 of the total masses so we move it proportionately less).
+
+A static rigibody will not be moved.
 
 ### SolveVelocities
+> void SolveVelocities(const [ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata)&);
+
+Use the elastic collisions formulas to determine the final velocity of the bodies according to their masses.
+
+A static rigibody will not be moved.
