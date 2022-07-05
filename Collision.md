@@ -70,7 +70,7 @@ Remove the worst point from it if it doesn't.
 ### GJKGenerateCollisionNormal
 > void GJKGenerateCollisionNormal(std::vector<[Vector2D](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D)>, [ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata)&);
 
-This method is an implementation of the EPA algorithm as it is presented here : https://blog.winter.dev/2020/epa-algorithm/
+This method is an implementation of the EPA (Expanding Polytope Algorithm) as it is presented here : https://blog.winter.dev/2020/epa-algorithm/
 
 Repeatedly "unfold" the final simplex that contained the origin until we find points that correspond to our initial shapes. We then calculate the normal from them to the origin which is the normal of our collision.
 
