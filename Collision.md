@@ -44,8 +44,13 @@ The Gilbert-Johnson-Keerthi algorithm detects if two shapes intersects based on 
 
 Explaining this algorithm is outside the scope of this documentation. However, know that it was implemented following this video : https://www.youtube.com/watch?v=ajv46BSqcK4
 
+The technique only works on [convex shapes](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape) for which a support function can  allow us to find the [furthest point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape#getfurthestpoint) in a given direction for a shape and the furthest point in the opposite direction for the second shape.
+
 ### CheckCollisionGJK
-> void CheckCollisionGJK(ColData&);
+> void CheckCollisionGJK([ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata)&);
+
+### GJKSupportFunction
+> [Vector2D](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D) GJKSupportFunction(const [Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)* rb1, const [Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)* rb2, [Vector2D](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D) dir);
 
 # Collision Resolution
 
