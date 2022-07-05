@@ -2,6 +2,14 @@ Base abstract class for all physics shape.
 
 Describes a set of points or region in space.
 
+# ShapeType
+Shapes uses an enum called ShapeType that inform what kind of shape it is. Its main purpose is for polymorphism.
+
+the possible values are :
+* None
+* Circle
+* Convex
+
 # Properties
 ## BoundingCircleRadius
 > double
