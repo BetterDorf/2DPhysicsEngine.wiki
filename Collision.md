@@ -1,1 +1,3 @@
-Todo
+# GJK
+## CheckCollisionGJK
+> void CheckCollisionGJK(ColData&);
