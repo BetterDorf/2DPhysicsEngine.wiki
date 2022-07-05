@@ -10,6 +10,6 @@ We'll work by components by creating an [Entity](https://github.com/BetterDorf/2
 
 Since we now need a structure for to handle the entities and another to update the [PhysicalWorld](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicalWorld) we can fuse them both into a generic [World](https://github.com/BetterDorf/2DPhysicsEngine/wiki/World) class.
 
-After having defined some [Entities](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Entity), we can simply let the [World](https://github.com/BetterDorf/2DPhysicsEngine/wiki/World) handle running the simulation, drawing etc...
+After having defined some [Entities](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Entity), we can simply let the [World](https://github.com/BetterDorf/2DPhysicsEngine/wiki/World) handle running the simulation, drawing etc... by calling [Start](https://github.com/BetterDorf/2DPhysicsEngine/wiki/World#start)
 
 Additional note : given that the physics defines precisely distances and has clear vectorial operations, we'll use the physics' [vectors](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Vector2D) and coordinate system.
