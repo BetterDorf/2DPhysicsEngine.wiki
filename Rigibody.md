@@ -1,6 +1,6 @@
 Rigibodies are the backbone of the physics engine and the part you will interact the most with.
 
-It is important to note that the physic engine doesn't have ownership of the rigibodies and it is the responsibility of the [Implementation](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Implementation) to create them and manage their memory.
+**It is important to note that the physic engine doesn't have ownership of the rigibodies and it is the responsibility of the [Implementation](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Implementation) to create them and manage their memory.**
 
 # What's a Rigibody
 A rigibody is short for rigid body. It's a solid object which can physically collide with other rigibodies.
@@ -52,5 +52,23 @@ It can be accessed through IsStatic.
 ## ColliderPtr
 > unique_ptr<[PhysicsShape](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape)> 
 
+An owning pointer, pointing to the shape that is used for collisions.
 
+It can be accessed through GetCollider and the pointer can be re-set to a new collider with SetCollider.
 # Methods
+## Constructors
+All constructors are near exact copies of each other with additional parameters.
+They are : 
+>explicit Rigibody(std::unique_ptr<PhysicShape>);
+
+>Rigibody(std::unique_ptr<PhysicShape>, Vector2D pos);
+
+>Rigibody(std::unique_ptr<PhysicShape>, Vector2D pos, double mass);
+
+>Rigibody(std::unique_ptr<PhysicShape>, Vector2D pos, Vector2D vel);
+
+>Rigibody(std::unique_ptr<PhysicShape>, Vector2D pos, Vector2D vel, double mass);
+
+>Rigibody(std::unique_ptr<PhysicShape>, Vector2D pos, Vector2D vel, double mass, bool isStatic);
+
+>Rigibody(std::unique_ptr<PhysicShape>, Vector2D pos, Vector2D vel, double mass, bool isStatic, bool useGravity);
