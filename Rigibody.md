@@ -91,19 +91,23 @@ This method should be used when a force affects a rigibody only during a single 
 Add a force that is transformed into velocity that scales with time and invertly with mass.
 
 This method should be used for forces that are constantly applied throughout multiple frames such as a motor or constant push.
+
+For correct results, time should be the same as the time provided to [Update](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody#update).
 ## AddAcceleration
 > void AddAcceleration(Vector2D acceleration);
 
 Used as shorthand for adding to a velocity.
 
-If you instead want to apply an acceleration over time, use AddAccelerationContinuous.
+If you instead want to apply an acceleration over time, use [AddAccelerationContinuous](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody#addaccelerationcontinuous).
 ## AddAccelerationContinuous
 > void AddAccelerationContinuous(Vector2D acceleration, double time);
 
 Add to the velocity the acceleration vector scaled by the time.
 
+For correct results, time should be the same as the time provided to [Update](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody#update).
+
 Use this if you want to have constant acceleration on an object bypassing the mass of the rigibody.
-If you instead want the velocity change to be scaled by mass, use AddForceContinuous.
+If you instead want the velocity change to be scaled by mass, use [AddForceContinuous](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody#addforcecontinuous)..
 
 ## Getters/Setters
 All getters and setters are covered in their respective field entry but for convenience, here is the complete list :
