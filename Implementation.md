@@ -1,2 +1,1 @@
-# IMPLEMENTATION
-TODO
+**Note that this is not part of the physics engine but merely a demonstration of how to use it**
