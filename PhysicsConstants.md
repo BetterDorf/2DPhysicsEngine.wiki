@@ -9,3 +9,8 @@ The direction and intensity of the gravity
 > static constexpr int maxBodiesInRegion = 5;
 
 The maximum number of bodies a [RegionNode](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode) can hold before splitting.
+
+### maxQuadDepth
+> static constexpr int maxQuadDepth = 5;
+
+The maximum number of time a [RegionNode](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode) can be split.
