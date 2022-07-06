@@ -4,6 +4,11 @@ If a node has no children it is called a leaf. Leafs hold [references](https://g
 All RegionNodes are spatially defined by the [splitting point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#splitpoint_) of their parent.
 
 # Properties
+## depth_
+> int depth_;
+
+How deep this region is in the tree.
+
 ## hasSplit_
 > bool hasSplit_ = false;
 
@@ -49,7 +54,7 @@ Return the position of the [child](https://github.com/BetterDorf/2DPhysicsEngine
 ## TrySplit
 > void TrySplit();
 
-Check if the number of rigibodies in the region exceeds the [maximum number of rigibody in a region](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion) call [Split](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#split) if so and set [hasSplit_](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#hassplit_) to true.
+Check if the number of rigibodies in the region exceeds the [maximum number of rigibody in a region](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion) and if the current [depth](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#depth_) is under the [maximum depth](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxquaddepth). If both are true, call [Split](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#split) and set [hasSplit_](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#hassplit_) to true.
 
 ## Split
 > void Split();
