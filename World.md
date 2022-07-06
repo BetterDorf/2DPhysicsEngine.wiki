@@ -59,3 +59,10 @@ Calls [Tick](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicalWorld#ti
 
 The entry point of the simulation.
 While the window is open, repeatedly call [Update](https://github.com/BetterDorf/2DPhysicsEngine/wiki/World#update) and [UpdatePhysics](https://github.com/BetterDorf/2DPhysicsEngine/wiki/World#updatephysics) with the relevant parameters and a few securities to prevent timesteps from being too large or small.
+
+Call [ClickEvent](https://github.com/BetterDorf/2DPhysicsEngine/wiki/World#clickevent) when the mouse is clicked.
+
+## ClickEvent
+> void ClickEvent(sf::Event);
+
+Create a circle shape if the left mouse button was clicked and a convex shape if the right mouse button was clicked.
