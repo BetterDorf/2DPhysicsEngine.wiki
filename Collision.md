@@ -40,9 +40,17 @@ Also add the collision normal which is simply the direction of a center to the n
 
 ## GJK
 
-The Gilbert-Johnson-Keerthi algorithm detects if two shapes intersects based on the fact that if their Minkowski difference contains the origin, they must intersect.
+The Gilbert-Johnson-Keerthi (GJK) algorithm detects if two shapes intersects based on the concept of the Minnkowski addition.
 
-Explaining this algorithm is outside the scope of this documentation. However, know that it was implemented following this video : https://www.youtube.com/watch?v=ajv46BSqcK4
+A Minnkowski addition is when we add all the points of one shape to all the points of another shape to obtain a third, larger shape
+![](https://static1.squarespace.com/static/54851541e4b0fb60932ad015/t/57374db101dbae313db0899b/1463242167936/)
+
+In the case of the GJK we use the Minnkowski difference which is the similar to the Minnkowski sum with the exception that we subtract the points instead of adding them.
+![](https://static1.squarespace.com/static/54851541e4b0fb60932ad015/t/57374dc7d51cd47f8191a975/1463242189214/)
+
+Following that, the observation that allows the GJK to function is that if the two shapes intersect, then the Minnkowski difference **must** contain the origin (0.0; 0.0).
+
+This particular implementation was made by following this video : https://www.youtube.com/watch?v=ajv46BSqcK4
 
 The technique only works on [convex shapes](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape) for which a [support function](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#gjksupportfunction) can  allow us to find the [furthest point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape#getfurthestpoint) in a given direction for a shape and the furthest point in the opposite direction for the second shape.
 
