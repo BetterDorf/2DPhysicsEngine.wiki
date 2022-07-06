@@ -30,7 +30,7 @@ references to all of the [rigibodies](https://github.com/BetterDorf/2DPhysicsEng
 
 # Methods
 ## Constructors
-> explicit RegionNode(std::unique_ptr<std::unordered_set<[Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)*>> inRegion);
+> explicit RegionNode(std::unique_ptr<std::unordered_set<[Rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody)*>> inRegion, int depth);
 
 Takes all the rigibodies that lay in the region as argument.
 Immediately call [TrySplit](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#trysplit) to check if the region should be split into subregions.
@@ -49,7 +49,7 @@ Return the position of the [child](https://github.com/BetterDorf/2DPhysicsEngine
 ## TrySplit
 > void TrySplit();
 
-Check if the number of rigibodies in the region exceeds the [maximum number of rigibody in a region](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion) and call [Split](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#split) if so and set [hasSplit_](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#hassplit_) to true.
+Check if the number of rigibodies in the region exceeds the [maximum number of rigibody in a region](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsConstants#maxbodiesinregion) call [Split](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#split) if so and set [hasSplit_](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#hassplit_) to true.
 
 ## Split
 > void Split();
