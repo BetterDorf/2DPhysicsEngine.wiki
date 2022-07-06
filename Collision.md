@@ -50,9 +50,11 @@ In the case of the GJK we use the Minnkowski difference which is the similar to 
 
 Following that, the observation that allows the GJK to function is that if the two shapes intersect, then the Minnkowski difference **must** contain the origin (0.0; 0.0).
 
+What the GJK algorithm does, is allowing to check if the Minnkowski difference contains the origin without ever having to construct it (as that would take too long for a real-time collision detection algorithm). We do that by repeatedly constructing triangles that would be contained within the Minnkowski difference and checking if they contain the origin.
+
 This particular implementation was made by following this video : https://www.youtube.com/watch?v=ajv46BSqcK4
 
-The technique only works on [convex shapes](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape) for which a [support function](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#gjksupportfunction) can  allow us to find the [furthest point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape#getfurthestpoint) in a given direction for a shape and the furthest point in the opposite direction for the second shape.
+The technique only works on [convex shapes](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape) for which a [support function](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#gjksupportfunction) can  allow us to find the [furthest point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/ConvexShape#getfurthestpoint) in a given direction for a shape and the furthest point in the opposite direction for the second shape (as this is necessary to construct a triangle within the Minnkowski difference).
 
 ### CheckCollisionGJK
 > void CheckCollisionGJK([ColData](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Collision#coldata)&);
