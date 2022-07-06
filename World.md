@@ -10,7 +10,7 @@ World holds all of the [Entities](https://github.com/BetterDorf/2DPhysicsEngine/
 
 Owning pointers to all of the entities in this world.
 
-##window_
+## window_
 > std::unique_ptr<sf::RenderWindow> window_;
 
 Owning pointer to the sfml window this world renders to.
