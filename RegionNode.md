@@ -1,7 +1,9 @@
 RegionNode is the class the handles all space partitioning. Each node corresponds to a node in a tree where a node has either four children or no children.
 If a node has no children it is called a leaf. Leafs hold [references](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#bodiesinregion_) to all [rigibodies](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) whose [bounding circle](https://github.com/BetterDorf/2DPhysicsEngine/wiki/PhysicsShape#boundingcircleradius) intersects with them.
 
-All RegionNodes are spatially defined by the [splitting point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#splitpoint_) of their parent.
+The method used here to split space into regions is working by quadrants (for example: a point is in the top right quadrant if its x and y coordinate are higher than the middle point). This way, all RegionNodes are spatially defined by the [splitting point](https://github.com/BetterDorf/2DPhysicsEngine/wiki/RegionNode#splitpoint_) of their parent.
+
+The difference with using quadrants as opposed to using delimited finite regions is in the case that a [rigibody](https://github.com/BetterDorf/2DPhysicsEngine/wiki/Rigibody) is particularly far. If there was a maximum size to the region then, necessarily, there would need to be multiple consecutive empty regions to reach the rigibody.
 
 # Properties
 ## depth_
